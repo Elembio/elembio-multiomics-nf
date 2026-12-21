@@ -4,6 +4,12 @@ All notable changes to the public `elembio-multiomics-nf` releases are documente
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.1]
+
+### Fixed
+- Large single-well runs: more walltime for splitting polony parquet files into
+  per-tile Wells layout so the step is not killed mid-run on big canvases.
+
 ## [2.2.0]
 
 ### Added
