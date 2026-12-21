@@ -4,6 +4,25 @@ All notable changes to the public `elembio-multiomics-nf` releases are documente
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.0]
+
+### Added
+- Optional Cellpose re-segmentation before analysis: set `c2s_process_segmentation`
+  to recompute cell and nuclear masks (`cells2stats analyze --process-segmentation`).
+  Use `c2s_cell_segmentation_model` to choose a model (cell-type keyword, model
+  filename, or `s3://` / `gs://` URL). New masks write to `OUTPUT/CellSegmentation`.
+  Mutually exclusive with `segmentation_dir` (read existing masks vs write new ones).
+  Uses the existing cells2stats `2.0.0` image; default remains off.
+
+### Fixed
+- Large single-well / high-polony runs no longer run out of memory when merging
+  polony parquet files. Ships with elembio-diss-tools `1.1.0`.
+
+### Changed
+- Default elembio-diss-tools image `1.0.0` → `1.1.0`.
+- Lower memory and CPU requests for polony merge, split, identify, and categorize
+  steps after the merge fix (same results; less over-provisioning).
+
 ## [2.1.0]
 
 ### Added

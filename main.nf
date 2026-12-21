@@ -251,6 +251,8 @@ ${batch_info_lines}
    c2s_process_imaging_targets: ${params.c2s_process_imaging_targets}
    c2s_enable_illumination_correction: ${params.c2s_enable_illumination_correction}
    c2s_disable_illumination_correction: ${params.c2s_disable_illumination_correction}
+   c2s_process_segmentation: ${params.c2s_process_segmentation}
+   c2s_cell_segmentation_model: ${params.c2s_cell_segmentation_model ?: 'N/A'}
    c2s_args:            ${params.c2s_args ? "${params.c2s_args} (deprecated; use ext.args in conf/modules.config)" : 'N/A'}
 
  ▸ cells2stats visualize
@@ -311,6 +313,14 @@ workflow {
     }
     if (!file(params.run_dir).exists()) {
         exit 1, "ERROR: Specified 'params.run_dir' does not exist: ${params.run_dir}"
+    }
+
+    // --segmentation flips meaning under --process-segmentation (write dir) vs the
+    // segmentation_dir override (read existing masks), so the two modes conflict.
+    if (params.c2s_process_segmentation && params.segmentation_dir) {
+        exit 1, "ERROR: c2s_process_segmentation (recompute Cellpose masks, written to OUTPUT/CellSegmentation) " +
+                "is mutually exclusive with segmentation_dir (read existing masks). Enable one only: set " +
+                "c2s_process_segmentation to recompute, or set segmentation_dir to read an override directory."
     }
 
     // Container defaults ship in nextflow.config; a launch can still null them.

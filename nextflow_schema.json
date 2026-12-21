@@ -208,6 +208,15 @@
                     "description": "Force illumination correction off for every target during --process-imaging-targets (--disable-illumination-correction). Requires c2s_process_imaging_targets. Mutually exclusive with c2s_enable_illumination_correction. When both enable and disable are false, panel Analyses / RecipeValues decide per target.",
                     "default": false
                 },
+                "c2s_process_segmentation": {
+                    "type": "boolean",
+                    "description": "Recompute cell and nuclear segmentation masks with Cellpose before analysis (analyze --process-segmentation). New masks are written to OUTPUT/CellSegmentation and used for the run. Mutually exclusive with segmentation_dir (which reads existing override masks).",
+                    "default": false
+                },
+                "c2s_cell_segmentation_model": {
+                    "type": "string",
+                    "description": "Cellpose cell-segmentation model for --process-segmentation (--cell-segmentation-model): a cell-type keyword, a model filename in the image models directory, or a fully qualified s3:// or gs:// model URL. Requires c2s_process_segmentation; ignored otherwise. When unset, cells2stats resolves a model per well from the run manifest cell type."
+                },
                 "c2s_target_mismatch_threshold": {
                     "type": "integer",
                     "description": "Override OPS mismatch threshold for all target sites (--target-mismatch-threshold). Valid 0-4.",

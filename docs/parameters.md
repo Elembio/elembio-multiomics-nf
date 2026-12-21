@@ -346,7 +346,7 @@ emitted regardless. Kept as an extensible home for future post-alignment rules.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `elembiodisstools_container_url` | String | `904220683607.dkr.ecr.us-west-2.amazonaws.com/elembio-diss-tools-release` | elembio-diss-tools image repository (see [Container images](../README.md#container-images)). |
-| `elembiodisstools_container_tag` | String | `1.0.0` | elembio-diss-tools image tag. |
+| `elembiodisstools_container_tag` | String | `1.1.0` | elembio-diss-tools image tag. |
 | `b2f_container_url` | String | `904220683607.dkr.ecr.us-west-2.amazonaws.com/bases2fastq-release` | bases2fastq image repository. |
 | `b2f_container_tag` | String | `3.0.0` | bases2fastq image tag. |
 | `c2s_container_url` | String | `904220683607.dkr.ecr.us-west-2.amazonaws.com/cells2stats-release` | cells2stats image repository. |
