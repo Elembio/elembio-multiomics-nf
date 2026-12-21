@@ -4,6 +4,16 @@ All notable changes to the public `elembio-multiomics-nf` releases are documente
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.3]
+
+### Added
+- Document default 3′ gene inclusion: protein-coding and lncRNA genes (~55,000 on
+  GENCODE v47), counted in 3′ UTRs and exons (introns off unless enabled).
+
+### Fixed
+- The SpatialData object is built from the run manifest written by cells2stats, so it
+  carries the same wells and tissue sections as the cell tables.
+
 ## [2.2.2]
 
 ### Changed

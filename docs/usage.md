@@ -169,13 +169,35 @@ Ensembl GTFs fail it. GENCODE human release 47 is validated; other releases from
 
 ## Feature Assignment Options
 
-### SAF construction (annotate-then-select)
+### Gene inclusion (defaults)
 
-Counting uses `GENERATE_FEATURE_SAF` with `--annotate-then-select`. Tune the
-selected set with `f2p_3p_features` / `f2p_3p_include_gene_types` / slop params
-(see [parameters.md](parameters.md)). On-target KPIs are SAF
-`(Unique + MultiSimple) / Mapped` — there is no custom targets BED or
-`f2p_3p_ontarget_featuretypes` knob anymore (Picard HS retired in 1.10.0).
+3′ untargeted counting uses GENCODE annotation: human release 47 (GRCh38) or
+mouse release M39 (GRCm39). Pass `--genes_gtf` to use another GENCODE GTF on
+the same genome.
+
+**Which genes are counted.** Protein-coding genes and long non-coding RNAs
+(lncRNAs) only. On GENCODE v47 that is about **20,000 protein-coding + 35,000
+lncRNA ≈ 55,000 genes**, including genes with zero counts. Pseudogenes, microRNAs,
+and other gene types are not counted unless you change the include list.
+
+**Which parts of a gene are counted.** 3′ untranslated regions (3′ UTRs) and
+exons, plus a small window past the 3′ end (200 bp into the coding sequence,
+100 bp past the transcript end), and mitochondrial genes. **Introns are not
+counted** unless you add them (see parameters below).
+
+**What the 3′ expression table shows.** Those ~55,000 countable genes — not
+protein-coding genes only (~20,000) and not every name in the GTF (~77,000).
+
+To change the defaults, see [parameters.md](parameters.md):
+`f2p_3p_include_gene_types`, `f2p_3p_features`, `f2p_3p_slop_5p_bp` /
+`f2p_3p_slop_3p_bp`, and `genes_gtf`. To count introns, set
+`f2p_3p_features` to `utr,exon,intron,chrm`.
+
+### SAF construction
+
+Counting uses a SAF built from the GTF. Tune which genes and regions are
+selected with the parameters above. On-target rate is assigned unique +
+simple-multimapping reads over mapped reads.
 
 ### Including simple multimapping reads
 

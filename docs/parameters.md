@@ -260,9 +260,9 @@ The SAF is built by `gen-feature-bed` (elembio-diss-tools) with slop baked into 
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `f2p_3p_features` | String | `utr,exon,chrm` | **Single source of truth** for feature tier-group selection (comma-sep). Exon-union model: 3'UTR tiers + exon (catches UTR-less genes; synthetic dropped) + chrM umbrella. To count introns, add the tier: `utr,exon,intron,chrm`. (1.8.2 removed the additive `include_intron`/`include_chrm_umbrella` booleans.) |
+| `f2p_3p_features` | String | `utr,exon,chrm` | Regions that can collect counts (comma-sep): 3′ UTRs, exons, and mitochondrial genes. To count introns, use `utr,exon,intron,chrm`. |
 | `f2p_3p_unique_only_tiers` | String | `intron` | Feature tiers counted unique-only (their simple multimappers dropped) via diss-tools `--unique-only-categories`. Comma-sep; inert unless the tier is included. |
-| `f2p_3p_include_gene_types` | String | `protein_coding,lncRNA` | Gene biotypes retained when building the SAF (comma-sep; requires the full GTF). |
+| `f2p_3p_include_gene_types` | String | `protein_coding,lncRNA` | Gene types that can collect counts (comma-sep). Default is protein-coding and lncRNA (~55,000 genes on GENCODE v47). Other types are not counted. |
 | `f2p_3p_exclude_gene_types` | String | `` (empty) | Gene biotypes excluded when building the SAF (comma-sep; empty = none). |
 | `f2p_3p_slop_5p_bp` | Integer | `200` | bp a feature is extended in the 5' direction into the CDS. |
 | `f2p_3p_slop_3p_bp` | Integer | `100` | bp a feature is extended downstream past the gene's 3' terminus (3'UTR end for UTR-having genes; terminal-exon end for UTR-less genes). |

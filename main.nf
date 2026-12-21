@@ -573,6 +573,8 @@ workflow {
         CELLS2STATS_SUBWORKFLOW.out.cell_segmentation,
         CELLS2STATS_SUBWORKFLOW.out.analysis_region,
         CELLS2STATS_SUBWORKFLOW.out.metrics_dir,
+        CELLS2STATS_SUBWORKFLOW.out.run_manifest_json,
+        CELLS2STATS_SUBWORKFLOW.out.run_manifest_csv,
         ch_b2f_metrics_dir,
         ch_f2p_metrics_dir,
         ch_f2p_intervals_metadata,

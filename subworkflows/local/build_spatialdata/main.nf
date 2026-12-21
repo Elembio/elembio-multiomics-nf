@@ -20,6 +20,8 @@ workflow BUILD_SPATIALDATA_SUBWORKFLOW {
     ch_c2s_cell_segmentation    // channel: [ [meta], dir ] CellSegmentation/ from CELLS2STATS
     ch_c2s_analysis_region      // channel: [ [meta], dir ] AnalysisRegion/ from CELLS2STATS (overlap runs only)
     ch_c2s_metrics_dir          // channel: [ [meta], dir ] curated small-metadata mirror from CELLS2STATS
+    ch_c2s_run_manifest_json    // channel: [ [meta], json ] RunManifest.json written by CELLS2STATS (empty when c2s did not write one)
+    ch_c2s_run_manifest_csv     // channel: [ [meta], csv ] RunManifest.csv written by CELLS2STATS (empty when c2s did not write one)
     ch_b2f_metrics_dir          // channel: path curated small-metadata mirror from BASES2FASTQ (optional)
     ch_f2p_metrics_dir          // channel: path curated small-metadata mirror from FASTQ2PARQUET_3PRIME (optional)
     ch_intervals_metadata       // channel: intervals_metadata.tsv from GENERATE_FEATURE_SAF (optional; always when 3')
@@ -89,11 +91,19 @@ workflow BUILD_SPATIALDATA_SUBWORKFLOW {
     def run_dir_base = run_dir.replaceAll('/analysis/.*$', '').replaceAll('/$', '')
     ch_run_params    = Channel.fromPath("${run_dir}/RunParameters.json",   checkIfExists: false).ifEmpty([])
     ch_panel_json    = Channel.fromPath("${run_dir_base}/Panel.json",      checkIfExists: false).ifEmpty([])
-    ch_manifest_csv  = Channel.fromPath("${run_dir_base}/RunManifest.csv", checkIfExists: false).ifEmpty([])
-    // RunManifest.json may live at either location; prefer run_dir, fall back to run_dir_base.
-    ch_manifest_json = Channel
-        .fromPath("${run_dir}/RunManifest.json", checkIfExists: false)
-        .mix(Channel.fromPath("${run_dir_base}/RunManifest.json", checkIfExists: false))
+    // RunManifest.{csv,json}: the CELLS2STATS copy when c2s ran (it rewrites the JSON from the
+    // run-root CSV), else the run folder's (JSON: run_dir, then run_dir_base). concat keeps that
+    // order, so first() picks c2s. fromPath emits a literal path even when the file is missing,
+    // hence the exists() filter.
+    ch_manifest_csv  = ch_c2s_run_manifest_csv
+        .map { meta, csv -> csv }
+        .concat(Channel.fromPath("${run_dir_base}/RunManifest.csv", checkIfExists: false).filter { it.exists() })
+        .first()
+        .ifEmpty([])
+    ch_manifest_json = ch_c2s_run_manifest_json
+        .map { meta, json -> json }
+        .concat(Channel.fromPath("${run_dir}/RunManifest.json", checkIfExists: false).filter { it.exists() })
+        .concat(Channel.fromPath("${run_dir_base}/RunManifest.json", checkIfExists: false).filter { it.exists() })
         .first()
         .ifEmpty([])
 
