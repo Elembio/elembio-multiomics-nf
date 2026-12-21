@@ -347,11 +347,11 @@
                 "genome": {
                     "type": "string",
                     "default": "GRCh38",
-                    "description": "Reference genome key. Selects the FASTA, STAR index and GENCODE GTF from igenomes_base. GRCh38 is the production genome; GRCh38_chr20 is a chromosome-20 smoke slice loaded only by the test profile."
+                    "description": "Reference genome key. Selects the FASTA, STAR index and GENCODE GTF from igenomes_base. GRCh38 (human) and GRCm39 (mouse) are the production genomes; GRCh38_chr20 is a chromosome-20 smoke slice loaded only by the test profile."
                 },
                 "genes_gtf": {
                     "type": "string",
-                    "description": "GENCODE gene annotation GTF on the same assembly as the genome (release 47 validated; 31 or later expected to run). Defaults to the genome's GTF; required with --igenomes_ignore."
+                    "description": "GENCODE gene annotation GTF on the same assembly as the genome (defaults: release 47 for GRCh38, M39 for GRCm39; 31 or later expected to run). Defaults to the genome's GTF; required with --igenomes_ignore."
                 },
                 "genes_bed12": {
                     "type": "string"

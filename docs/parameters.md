@@ -43,7 +43,7 @@ These parameters apply to both cells2stats and bases2fastq, ensuring consistent 
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `genome` | String | `GRCh38` | Reference genome key. Selects the FASTA, STAR index and GENCODE GTF from `igenomes_base`. Only **GRCh38** is in the default map. `GRCh38_chr20` is a chromosome-20 smoke slice loaded from `conf/igenomes_smoke.config` via `conf/test.config` — not a production genome. |
+| `genome` | String | `GRCh38` | Reference genome key. Selects the FASTA, STAR index and GENCODE GTF from `igenomes_base`. The default map has **GRCh38** (GENCODE v47) and **GRCm39** (GENCODE vM39). Mouse GENCODE has no `MANE_Select` tags, so the MANE tie-break does not apply on GRCm39. `GRCh38_chr20` is a chromosome-20 smoke slice loaded from `conf/igenomes_smoke.config` via `conf/test.config` — not a production genome. |
 | `igenomes_base` | Path | `s3://elembio-static-public-244107694630-us-west-2/igenomes` | Base path of the reference layout: the Element reference bucket (iGenomes layout with STAR 2.7 indexes and GENCODE GTFs, anonymous read). Point it at a mirror of that layout to avoid remote reads. |
 | `igenomes_ignore` | Boolean | `false` | Set to `true` to ignore the genome map and supply `fasta`, `star_index` and `genes_gtf` together. |
 
@@ -56,8 +56,8 @@ These parameters apply to both cells2stats and bases2fastq, ensuring consistent 
 | `fasta` | Path | From `genome` | Reference genome FASTA file. |
 | `fasta_fai` | Path | From `genome` | FASTA index file (.fai). |
 | `star_index` | Path | From `genome` | STAR genome index directory, built with STAR ≥ 2.7.4a. |
-| `genes_gtf` | Path | From `genome` (GENCODE v47) | GENCODE gene annotation GTF on the same assembly as the genome. Release 47 is validated; other releases from 31 on (consolidated `lncRNA` biotype) are expected to run but are not validated. Pin one release per analysis. NCBI and Ensembl GTFs are not valid. Overrides the genome's annotation; required with `igenomes_ignore`. |
-| `genes_bed12` | Path | From `genome` | Gene annotation BED12 file. |
+| `genes_gtf` | Path | From `genome` (GENCODE v47 / vM39) | GENCODE gene annotation GTF on the same assembly as the genome. Releases 47 (human) and M39 (mouse) are the defaults; other releases from 31 on (consolidated `lncRNA` biotype) are expected to run but are not validated. Pin one release per analysis. NCBI and Ensembl GTFs are not valid. Overrides the genome's annotation; required with `igenomes_ignore`. |
+| `genes_bed12` | Path | From `genome` (GRCh38 only) | Gene annotation BED12 file. Unused on the 3' path; not supplied for GRCm39. |
 
 ---
 

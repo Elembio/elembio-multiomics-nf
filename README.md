@@ -58,7 +58,7 @@ AVITI24 Run Directory
 
 | Input | Requirement |
 |-------|-------------|
-| Default | `--genome GRCh38` selects the genome FASTA and index files, a STAR index built with STAR 2.7.11b, and the GENCODE v47 GTF from the Element reference bucket (`--igenomes_base`, default `s3://elembio-static-public-244107694630-us-west-2/igenomes`, anonymous read). Point `--igenomes_base` at a mirror of that layout to avoid remote reads. |
+| Default | `--genome GRCh38` selects the genome FASTA and index files, a STAR index built with STAR 2.7.11b, and the GENCODE v47 GTF from the Element reference bucket; `--genome GRCm39` selects the mouse equivalents with the GENCODE vM39 GTF (`--igenomes_base`, default `s3://elembio-static-public-244107694630-us-west-2/igenomes`, anonymous read). Point `--igenomes_base` at a mirror of that layout to avoid remote reads. |
 | Custom annotation | `--genes_gtf` alongside `--genome` replaces the genome's GENCODE v47 GTF with another GENCODE release on the same assembly. |
 | Custom references | `--igenomes_ignore true` with `--fasta`, `--star_index` and `--genes_gtf` together. The STAR index must be built with **STAR ≥ 2.7.4a** from that FASTA, and the annotation must be a **GENCODE**-format GTF, which in practice means human or mouse. Passing `--fasta` or `--star_index` alongside `--genome` is rejected. |
 
@@ -82,7 +82,7 @@ Pin one GTF release per analysis: `gene_name` is the count unit and symbols chan
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `--id` | Auto-detected | Run identifier. Extracted from `run_dir` path if not provided. |
-| `--genome` | `GRCh38` | Reference genome key; selects the FASTA, STAR index and GENCODE GTF. |
+| `--genome` | `GRCh38` | Reference genome key (`GRCh38` or `GRCm39`); selects the FASTA, STAR index and GENCODE GTF. |
 | `--outdir` | `./results` | Output directory. |
 | `--tile` | `[]` | Tile regex pattern(s) as a list. Restricts processing to matching tiles across b2f, c2s, and build_spatialdata. |
 | `--filter_batch` | `null` | Restrict to specific batches, comma-delimited (e.g., `B01,B02`). |

@@ -130,9 +130,9 @@ nextflow run Elembio/elembio-multiomics-nf \
 
 ## Custom References
 
-References are selected by `--genome` (default `GRCh38`): the genome FASTA,
-a STAR 2.7 index and the GENCODE v47 GTF all come from the same genome entry
-under `--igenomes_base`.
+References are selected by `--genome` (default `GRCh38`; `GRCm39` for mouse):
+the genome FASTA, a STAR 2.7 index and the GENCODE GTF (v47 for GRCh38, vM39
+for GRCm39) all come from the same genome entry under `--igenomes_base`.
 
 To count against a different annotation on the same assembly (for example
 another GENCODE release), pass `--genes_gtf` alongside `--genome`:

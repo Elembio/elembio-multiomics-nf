@@ -4,6 +4,12 @@ All notable changes to the public `elembio-multiomics-nf` releases are documente
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.0]
+
+### Added
+- Mouse genome: `--genome GRCm39` selects the GRCm39 reference with the GENCODE
+  vM39 annotation.
+
 ## [2.0.1]
 
 ### Fixed
